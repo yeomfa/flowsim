@@ -204,6 +204,51 @@ body {
 }
 .btn-del:hover { color: var(--c-fin); }
 
+/* ── Export dropdown ── */
+.export-wrap { position: relative; display: inline-block; }
+.btn-export {
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #475569;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .15s;
+}
+.btn-export:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+.export-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 5px);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.1);
+  min-width: 150px;
+  z-index: 50;
+  overflow: hidden;
+}
+.export-menu.open { display: block; }
+.export-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 14px;
+  font-size: 13px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  border-radius: 0;
+  margin: 0;
+}
+.export-menu button:hover { background: var(--primary-light); color: var(--primary); }
+
 /* ── Node fields ── */
 .node-fields {
   display: flex;
@@ -467,8 +512,17 @@ textarea:focus { outline: none; border-color: var(--primary); }
 
   <!-- Diagrama -->
   <div class="panel panel-diagram">
-    <p class="panel-title">Diagrama</p>
-    <div id="diagram" style="margin-top:10px"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <p class="panel-title" style="margin-bottom:0">Diagrama</p>
+      <div class="export-wrap">
+        <button class="btn-export" onclick="toggleExportMenu()">↓ Exportar</button>
+        <div class="export-menu" id="export-menu">
+          <button onclick="exportarSVG()">Exportar SVG</button>
+          <button onclick="exportarPNG()">Exportar PNG</button>
+        </div>
+      </div>
+    </div>
+    <div id="diagram"></div>
   </div>
 
 </div>
@@ -875,6 +929,65 @@ function graficar(data) {
       }
     }
   });
+}
+
+// ── Exportar ──────────────────────────────────────────────────────────────────
+function toggleExportMenu() {
+  document.getElementById("export-menu").classList.toggle("open");
+}
+
+document.addEventListener("click", e => {
+  if (!e.target.closest(".export-wrap"))
+    document.getElementById("export-menu").classList.remove("open");
+});
+
+function getSVGElement() {
+  return document.querySelector("#diagram svg");
+}
+
+function exportarSVG() {
+  const svg = getSVGElement();
+  if (!svg) return alert("Genera el diagrama primero.");
+  const serializer = new XMLSerializer();
+  const source = '<?xml version="1.0" encoding="utf-8"?>\n' + serializer.serializeToString(svg);
+  const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+  descargar(URL.createObjectURL(blob), "flowsim-diagrama.svg");
+  toggleExportMenu();
+}
+
+function exportarPNG() {
+  const svg = getSVGElement();
+  if (!svg) return alert("Genera el diagrama primero.");
+
+  const scale  = 2;
+  const { width, height } = svg.getBoundingClientRect();
+  const serializer = new XMLSerializer();
+  const svgStr = serializer.serializeToString(svg);
+  const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+  const url  = URL.createObjectURL(blob);
+
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width  = width  * scale;
+    canvas.height = height * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(img, 0, 0, width, height);
+    URL.revokeObjectURL(url);
+    descargar(canvas.toDataURL("image/png"), "flowsim-diagrama.png");
+  };
+  img.src = url;
+  toggleExportMenu();
+}
+
+function descargar(href, nombre) {
+  const a = document.createElement("a");
+  a.href = href;
+  a.download = nombre;
+  a.click();
 }
 
 // ── Ejemplo ───────────────────────────────────────────────────────────────────
