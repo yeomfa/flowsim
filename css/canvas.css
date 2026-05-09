@@ -1,0 +1,88 @@
+/* ── Canvas wrapper ───────────────────────────────────────────────── */
+.diagram-canvas {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  background:
+    radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-color: var(--bg);
+  border-radius: 0 0 var(--r) var(--r);
+}
+.diagram-canvas.grabbing { cursor: grabbing; }
+
+/* ── Pannable content ─────────────────────────────────────────────── */
+#canvas-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  padding: 40px;
+  pointer-events: none; /* let mouse events pass to canvas for panning */
+}
+#canvas-content > * { pointer-events: all; }
+
+#diagram-output svg {
+  display: block;
+}
+
+/* ── Zoom bar ─────────────────────────────────────────────────────── */
+.zoom-bar {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-md);
+  padding: 4px;
+  z-index: 10;
+}
+.zoom-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 14px;
+  transition: all var(--t);
+  font-family: inherit;
+}
+.zoom-btn:hover { background: var(--surface-2); color: var(--primary); }
+.zoom-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-width: 40px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.zoom-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 3px;
+}
+
+/* ── Canvas empty state ───────────────────────────────────────────── */
+.canvas-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+  pointer-events: none;
+}

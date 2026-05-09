@@ -1,0 +1,71 @@
+:root {
+  /* ── Brand "Bosque" ──────────────────────────────────────────── */
+  --primary:        #2d6a4f;
+  --primary-hover:  #1b4332;
+  --primary-active: #14342a;
+  --primary-light:  #d8f3dc;
+  --primary-border: #95d5b2;
+
+  --accent:         #84cc16;
+  --accent-hover:   #65a30d;
+  --accent-light:   #ecfccb;
+
+  --header-bg:      #1b3a2d;
+  --header-bg-2:    #2d5a3d;
+
+  /* ── Surfaces ────────────────────────────────────────────────── */
+  --bg:             #f4f7f2;
+  --surface:        #ffffff;
+  --surface-2:      #eff5ec;
+  --surface-3:      #e4ede0;
+
+  /* ── Borders ─────────────────────────────────────────────────── */
+  --border:         #d6e8d0;
+  --border-strong:  #b5d4ab;
+
+  /* ── Text ────────────────────────────────────────────────────── */
+  --text:           #162412;
+  --text-secondary: #3d5c38;
+  --text-muted:     #7a9c72;
+
+  /* ── Node types ──────────────────────────────────────────────── */
+  --c-inicio:          #1a7a4a;
+  --c-inicio-light:    #d1f5df;
+  --c-actividad:       #1d6fa8;
+  --c-actividad-light: #d4eaf8;
+  --c-decision:        #c47c1a;
+  --c-decision-light:  #fdeec8;
+  --c-fin:             #b83232;
+  --c-fin-light:       #fad4d4;
+
+  /* ── Status ──────────────────────────────────────────────────── */
+  --success:        #2d6a4f;
+  --warning:        #c47c1a;
+  --danger:         #b83232;
+
+  /* ── Radii ───────────────────────────────────────────────────── */
+  --r-xs:   4px;
+  --r-sm:   6px;
+  --r:      10px;
+  --r-lg:   14px;
+  --r-xl:   20px;
+  --r-full: 9999px;
+
+  /* ── Shadows ─────────────────────────────────────────────────── */
+  --shadow-xs: 0 1px 2px rgba(22,36,18,.06);
+  --shadow-sm: 0 1px 3px rgba(22,36,18,.08), 0 1px 2px rgba(22,36,18,.04);
+  --shadow:    0 4px 6px rgba(22,36,18,.06), 0 1px 3px rgba(22,36,18,.08);
+  --shadow-md: 0 8px 16px rgba(22,36,18,.08), 0 2px 4px rgba(22,36,18,.05);
+  --shadow-lg: 0 20px 40px rgba(22,36,18,.12), 0 4px 8px rgba(22,36,18,.06);
+  --shadow-primary: 0 4px 14px rgba(45,106,79,.35);
+  --shadow-accent:  0 4px 14px rgba(132,204,22,.4);
+
+  /* ── Transitions ─────────────────────────────────────────────── */
+  --t-fast: 100ms cubic-bezier(.4,0,.2,1);
+  --t:      150ms cubic-bezier(.4,0,.2,1);
+  --t-slow: 250ms cubic-bezier(.4,0,.2,1);
+
+  /* ── Layout ──────────────────────────────────────────────────── */
+  --header-h: 58px;
+  --tabs-h:   46px;
+}

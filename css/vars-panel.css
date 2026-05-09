@@ -1,0 +1,290 @@
+/* ── Variables section (collapsible, in left sidebar) ───────────── */
+#vars-section {
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.vars-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: color var(--t);
+}
+.vars-toggle:hover { color: var(--text-secondary); }
+.vars-toggle-arrow {
+  display: inline-block;
+  margin-left: auto;
+  transition: transform var(--t);
+}
+#vars-section.open .vars-toggle-arrow { transform: rotate(90deg); }
+
+#vars-body {
+  display: none;
+  flex-direction: column;
+}
+#vars-section.open #vars-body { display: flex; }
+
+/* ── Tabs ─────────────────────────────────────────────────────────── */
+.vars-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+
+.vars-tab {
+  flex: 1;
+  padding: 7px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: .03em;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--t);
+}
+.vars-tab:hover { color: var(--text-secondary); }
+.vars-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  background: var(--surface);
+}
+
+/* ── Content area ─────────────────────────────────────────────────── */
+.vars-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.vars-hint {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.vars-hint code {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 1px 3px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.vars-empty {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── Variable row (entrada / salida) ──────────────────────────────── */
+.vars-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+
+.vars-row-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vars-id {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  padding: 4px 6px;
+  width: 76px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--primary);
+  outline: none;
+  transition: border-color var(--t);
+}
+.vars-id:focus { border-color: var(--primary); }
+.vars-id::placeholder { color: var(--text-muted); }
+
+.vars-nombre {
+  font-size: 11.5px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text-secondary);
+  min-width: 0;
+  outline: none;
+  transition: border-color var(--t);
+}
+.vars-nombre:focus { border-color: var(--border-strong); }
+.vars-nombre::placeholder { color: var(--text-muted); font-style: italic; }
+
+.vars-tipo {
+  font-size: 11px;
+  padding: 4px 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+  outline: none;
+  transition: border-color var(--t);
+}
+.vars-tipo:focus { border-color: var(--c-actividad); }
+
+.vars-del {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  line-height: 1;
+  transition: color var(--t), background var(--t);
+}
+.vars-del:hover { color: var(--c-fin); background: var(--c-fin-light); }
+
+/* ── Distribution params ──────────────────────────────────────────── */
+.vars-params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.vars-param {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.vars-num {
+  width: 58px;
+  padding: 4px 6px;
+  font-size: 11.5px;
+  text-align: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  outline: none;
+  transition: border-color var(--t);
+}
+.vars-num:focus { border-color: var(--c-actividad); }
+
+/* ── Expression input ─────────────────────────────────────────────── */
+.vars-expr {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  padding: 5px 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color var(--t);
+}
+.vars-expr:focus { border-color: var(--c-actividad); }
+.vars-expr::placeholder { color: var(--text-muted); font-style: italic; }
+
+/* ── Add button ───────────────────────────────────────────────────── */
+.vars-add-btn {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 5px 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--t);
+}
+.vars-add-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* ── Proceso tab rows ─────────────────────────────────────────────── */
+.vars-proc-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--c-actividad);
+}
+.vars-proc-row.has-formula {
+  border-left-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.vars-proc-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--c-actividad);
+}
+.vars-proc-row.has-formula .vars-proc-name { color: var(--primary); }
+
+.vars-proc-default {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+.vars-proc-default code {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-style: normal;
+}
+.vars-proc-row.has-formula .vars-proc-default { display: none; }
+
+/* ── Output variable stat cards ───────────────────────────────────── */
+.stats-salida-grid {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.stat-card-salida {
+  border-left: 3px solid var(--c-decision);
+}
+.stat-card-salida .stat-value { color: var(--c-decision); }
+.stat-card-salida .stat-label::before {
+  content: '↳ ';
+  opacity: .5;
+}

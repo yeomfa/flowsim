@@ -1,0 +1,205 @@
+/* ── Project selector button (lives in dark header) ─────── */
+.proj-selector-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.proj-selector-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 240px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,.9);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 6px;
+  padding: 5px 10px;
+  background: rgba(255,255,255,.08);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.proj-selector-btn:hover {
+  background: rgba(255,255,255,.15);
+  border-color: rgba(255,255,255,.35);
+}
+
+#proj-current-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 160px;
+}
+
+.proj-chevron {
+  flex-shrink: 0;
+  opacity: 0.5;
+  transition: transform 0.2s;
+}
+
+.projects-panel.open ~ .proj-selector-btn .proj-chevron,
+.proj-selector-btn[data-open] .proj-chevron {
+  transform: rotate(180deg);
+}
+
+/* ── Dropdown panel ─────────────────────────────────────── */
+.projects-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 300px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.18), 0 2px 8px rgba(0,0,0,.10);
+  z-index: 300;
+  overflow: hidden;
+
+  /* hidden by default */
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.projects-panel.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.projects-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.projects-panel-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.proj-new-btn {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--c-actividad);
+  background: none;
+  border: 1px solid var(--c-actividad);
+  border-radius: 5px;
+  padding: 3px 9px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.proj-new-btn:hover {
+  background: var(--c-actividad);
+  color: #fff;
+}
+
+/* ── Project list ───────────────────────────────────────── */
+#projects-list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.proj-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.proj-item:hover {
+  background: var(--surface-2);
+}
+
+.proj-item.active {
+  background: color-mix(in srgb, var(--c-actividad) 8%, transparent);
+}
+
+.proj-active-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: transparent;
+  border: 1.5px solid var(--border-strong);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.proj-item.active .proj-active-dot {
+  background: var(--c-actividad);
+  border-color: var(--c-actividad);
+}
+
+.proj-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.proj-item.active .proj-name {
+  color: var(--c-actividad);
+  font-weight: 600;
+}
+
+.proj-node-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.proj-del-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s, background 0.12s, color 0.12s;
+}
+
+.proj-item:hover .proj-del-btn {
+  opacity: 1;
+}
+
+.proj-del-btn:hover {
+  background: #fee2e2;
+  color: #b83232;
+}
+
+/* ── Inline rename input ────────────────────────────────── */
+.proj-rename-input {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--c-actividad);
+  border-radius: 4px;
+  padding: 1px 6px;
+  outline: none;
+  min-width: 0;
+}

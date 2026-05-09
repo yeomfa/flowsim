@@ -1,0 +1,121 @@
+/* ── Results table ────────────────────────────────────────────────── */
+.results-card {
+  background: var(--surface);
+  border-radius: var(--r);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#results-table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-wrap {
+  flex: 1;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead tr {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+thead th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+thead th.col-num  { width: 44px; text-align: center; }
+thead th.col-icon { width: 36px; }
+thead th.col-num-right { text-align: right; }
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--t-fast);
+  animation: fadeIn .2s ease;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--surface-2); }
+tbody tr.row-best { background: #f0fdf9; }
+tbody tr.row-best:hover { background: #dcfce7; }
+
+td {
+  padding: 11px 14px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+td.col-num { text-align: center; color: var(--text-muted); font-size: 12px; }
+td.col-name {
+  font-weight: 500;
+  color: var(--text);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+td.col-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+td.col-best {
+  color: var(--success);
+  font-weight: 600;
+}
+td.col-actions { text-align: center; }
+
+.best-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--r-full);
+  background: var(--c-inicio-light);
+  color: var(--c-inicio);
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* ── Inline name edit ─────────────────────────────────────────────── */
+td.col-name { cursor: default; }
+td.col-name:hover .edit-hint { opacity: 1; }
+.edit-hint {
+  opacity: 0;
+  color: var(--text-muted);
+  vertical-align: middle;
+  margin-left: 5px;
+  transition: opacity var(--t);
+  flex-shrink: 0;
+}
+.inline-edit-input {
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--primary);
+  border-radius: var(--r-sm);
+  padding: 2px 7px;
+  outline: none;
+  width: 100%;
+  max-width: 180px;
+}
+
+/* ── Results empty ────────────────────────────────────────────────── */
+.results-empty {
+  padding: 48px 24px;
+  text-align: center;
+}
